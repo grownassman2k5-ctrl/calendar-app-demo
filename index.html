@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== APP HEADER ===== -->
+  <header class="app-header" role="banner">
+    <div class="header-nav">
+      <button id="btn-prev" class="btn-icon" aria-label="Previous month">&#8249;</button>
+      <button id="btn-today" class="btn-text" aria-label="Go to today">Today</button>
+      <button id="btn-next" class="btn-icon" aria-label="Next month">&#8250;</button>
+    </div>
+    <h1 id="month-label" class="month-label" aria-live="polite" aria-atomic="true"></h1>
+    <div class="header-actions">
+      <button id="btn-add-desktop" class="btn-primary" aria-label="Add event">+ Add Event</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CALENDAR ===== -->
+  <main class="cal-main" role="main">
+    <!-- Weekday header row -->
+    <div class="cal-weekdays" role="row" aria-label="Days of the week">
+      <div class="cal-weekday" role="columnheader" aria-label="Sunday">Sun</div>
+      <div class="cal-weekday" role="columnheader" aria-label="Monday">Mon</div>
+      <div class="cal-weekday" role="columnheader" aria-label="Tuesday">Tue</div>
+      <div class="cal-weekday" role="columnheader" aria-label="Wednesday">Wed</div>
+      <div class="cal-weekday" role="columnheader" aria-label="Thursday">Thu</div>
+      <div class="cal-weekday" role="columnheader" aria-label="Friday">Fri</div>
+      <div class="cal-weekday" role="columnheader" aria-label="Saturday">Sat</div>
+    </div>
+
+    <!-- Calendar grid — 42 cells populated by JS -->
+    <div id="cal-grid" class="cal-grid" role="grid" aria-label="Calendar grid"></div>
+  </main>
+
+  <!-- ===== FLOATING ACTION BUTTON (mobile) ===== -->
+  <button id="btn-add-fab" class="btn-fab" aria-label="Add event">
+    <span aria-hidden="true">+</span>
+  </button>
+
+  <!-- ===== EVENT MODAL ===== -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" role="document">
+
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Add Event</h2>
+        <button id="btn-modal-close" class="btn-icon btn-modal-close" aria-label="Close modal">&#10005;</button>
+      </div>
+
+      <form id="event-form" class="event-form" novalidate>
+
+        <!-- Title -->
+        <div class="field-group">
+          <label for="input-title" class="field-label">Title <span class="required" aria-hidden="true">*</span></label>
+          <input
+            id="input-title"
+            type="text"
+            class="field-input"
+            placeholder="Event title"
+            maxlength="100"
+            autocomplete="off"
+            aria-required="true"
+            aria-describedby="error-title"
+          />
+          <span id="error-title" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Date -->
+        <div class="field-group">
+          <label for="input-date" class="field-label">Date <span class="required" aria-hidden="true">*</span></label>
+          <input
+            id="input-date"
+            type="date"
+            class="field-input"
+            aria-required="true"
+            aria-describedby="error-date"
+          />
+          <span id="error-date" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Start / End time -->
+        <div class="field-row">
+          <div class="field-group field-half">
+            <label for="input-start" class="field-label">Start time</label>
+            <input
+              id="input-start"
+              type="time"
+              class="field-input"
+              aria-describedby="error-time"
+            />
+          </div>
+          <div class="field-group field-half">
+            <label for="input-end" class="field-label">End time</label>
+            <input
+              id="input-end"
+              type="time"
+              class="field-input"
+              aria-describedby="error-time"
+            />
+          </div>
+        </div>
+        <span id="error-time" class="field-error" role="alert" aria-live="polite"></span>
+
+        <!-- Description -->
+        <div class="field-group">
+          <label for="input-desc" class="field-label">Description</label>
+          <textarea
+            id="input-desc"
+            class="field-input field-textarea"
+            placeholder="Optional notes"
+            maxlength="500"
+            rows="3"
+            aria-describedby="desc-count"
+          ></textarea>
+          <span id="desc-count" class="char-count"></span>
+        </div>
+
+        <!-- Color -->
+        <div class="field-group field-group--inline">
+          <label for="input-color" class="field-label">Color</label>
+          <input id="input-color" type="color" class="field-color" value="#3b82f6" />
+        </div>
+
+        <!-- Form actions -->
+        <div class="modal-actions">
+          <button id="btn-delete" type="button" class="btn-danger hidden" aria-label="Delete event">Delete</button>
+          <div class="modal-actions-right">
+            <button id="btn-cancel" type="button" class="btn-secondary">Cancel</button>
+            <button id="btn-save" type="submit" class="btn-primary">Save</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
